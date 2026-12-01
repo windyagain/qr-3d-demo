@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}扫码登录测试 · 3D 展厅{% endblock %}
+{% block content %}
+<section class="login">
+<h1>登录 3D 展厅</h1>
+<p>请用已登录的手机 App 扫码确认。</p>
+<img id="qr" alt="电脑登录二维码" hidden>
+<p id="status" data-requests="{{ url_for('create_request') }}" data-home="{{ url_for('desktop_page') }}" role="status">正在生成二维码…</p>
+<button id="refresh">重新生成</button>
+<p><a href="{{ url_for('desktop_page') }}">返回 3D 展厅</a></p>
+</section>
+<script src="{{ url_for('static', filename='desktop.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.sqlite3*
+.android-build/
+*.jks
+.env

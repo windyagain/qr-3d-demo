@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}手机 · 3D 展厅{% endblock %}
+{% block content %}
+{% if user %}
+<header class="bar">
+    <span>账号 {{ user }}</span>
+    <button type="button" id="native-scan" hidden>扫码登录电脑</button>
+</header>
+<script src="{{ url_for('static', filename='mobile.js') }}" defer></script>
+{% include "gallery.html" %}
+{% else %}
+<section class="login">
+<h1>登录 3D 展厅</h1>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<form method="post">
+{% if quick_demo %}
+<p>使用演示账号 {{ demo_user }}</p>
+<button name="quick" value="1">登录演示账号</button>
+{% else %}
+<label for="password">账号 {{ demo_user }} 的口令</label>
+<input id="password" name="password" type="password" autocomplete="current-password" required>
+<button>登录</button>
+{% endif %}
+</form>
+</section>
+{% endif %}
+{% endblock %}

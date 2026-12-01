@@ -1,0 +1,29 @@
+:root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; color: #eef2ff; background: #0a1020; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(14px, 4vw, 48px); }
+main { max-width: 960px; margin: 0 auto; }
+h1 { margin: 0 0 14px; font-size: clamp(27px, 5vw, 44px); letter-spacing: -.03em; }
+p, label { color: #b7c6e4; }
+a { color: #91caff; }
+button { border: 1px solid #405b82; border-radius: 8px; background: #192a47; color: #e8f0ff; padding: 8px 14px; font: inherit; cursor: pointer; }
+button:hover { background: #2b4574; border-color: #75b7ff; }
+button:disabled { opacity: .6; }
+[hidden] { display: none !important; }
+.login { max-width: 440px; margin: 8vh auto; padding: clamp(18px, 6vw, 40px); border-radius: 18px; background: #121c31; }
+.login img { display: block; width: min(250px, 100%); height: auto; border: 7px solid white; border-radius: 9px; background: white; }
+label, input { display: block; }
+input { width: 100%; margin: 6px 0 16px; padding: 10px; font: inherit; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; margin-bottom: 16px; color: #b7c6e4; }
+.scene-name { margin-left: .2em; font-size: .52em; font-weight: 500; letter-spacing: .02em; color: #9fd4cf; vertical-align: .18em; }
+#scene { position: relative; height: clamp(300px, 62vh, 680px); border: 1px solid #2e5a63; border-radius: 14px; overflow: hidden; background: #cfe2df; }
+#scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 70px rgba(4, 30, 34, .28); }
+#scene canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+#scene-note { margin-top: 10px; }
+
+.bar:has(> a:only-child) { justify-content: flex-end; }
+.bar > a { font-size: 14px; text-underline-offset: 4px; }
+@media (max-width: 520px) {
+    h1 { margin-bottom: 10px; }
+    #scene { height: clamp(380px, 66svh, 640px); border-radius: 12px; }
+    #scene::after { box-shadow: inset 0 0 44px rgba(4, 30, 34, .26); }
+}

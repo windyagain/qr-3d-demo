@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+{% if request.args.get('scenes') != '1' or user %}
+<header class="bar">
+{% if user %}
+    <span>账号 {{ user }}</span>
+    <form method="post" action="{{ url_for('logout') }}"><button>退出登录</button></form>
+{% else %}
+    <a href="{{ url_for('desktop_login') }}">扫码登录测试</a>
+{% endif %}
+</header>
+{% endif %}
+{% include "gallery.html" %}
+{% endblock %}

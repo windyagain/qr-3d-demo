@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}确认电脑登录{% endblock %}
+{% block content %}
+<h1>确认电脑登录</h1>
+{% if expired %}
+<p>二维码已过期。请在电脑上重新生成。</p>
+{% elif approved %}
+<p>已确认。电脑网页将自动登录。</p>
+{% elif user %}
+<p>将以 {{ user }} 登录电脑。请只确认你刚刚在自己电脑上发起的请求。</p>
+<form method="post"><button>确认登录电脑</button></form>
+{% else %}
+<p>请先<a href="{{ url_for('mobile_page') }}">登录手机端</a>，然后重新扫码。</p>
+{% endif %}
+<p><a href="{{ url_for('mobile_page') }}">返回手机展厅</a></p>
+{% endblock %}
